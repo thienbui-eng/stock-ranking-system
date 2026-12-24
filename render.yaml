@@ -1,0 +1,16 @@
+# Render Blueprint configuration
+# Mặc định deploy Static Site từ thư mục web_export (nhanh, miễn phí, không bị sleep).
+services:
+  - type: web
+    name: stock-ranking-dashboard
+    runtime: static
+    staticPublishPath: stock_ranking_system/web_export
+
+# Nếu muốn chạy backend Python động (Web Service), thay khối trên bằng cấu hình sau:
+# services:
+#   - type: web
+#     name: stock-ranking-dashboard
+#     runtime: python
+#     plan: free
+#     buildCommand: pip install -r requirements.txt
+#     startCommand: python stock_ranking_system/agent4_dashboard/dashboard_server.py --host 0.0.0.0 --port $PORT --no-scheduler

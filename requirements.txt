@@ -1,0 +1,4 @@
+# Third-party runtime dependencies for stock_ranking_system
+requests
+beautifulsoup4
+jsonschema
