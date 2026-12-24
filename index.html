@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Xếp Hạng Cổ Phiếu Top 10 (US &amp; VN) — Đã Xác Thực</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Hệ Thống Xếp Hạng Cổ Phiếu Đa Agent</h1>
+        <p class="subtitle">Số liệu thực tế đã đối chiếu 2 nguồn chính thống &amp; kiểm toán độc lập bởi Agent 3</p>
+      </div>
+      <div class="topbar-controls">
+        <div id="overall-badge" class="status-pill status-pending">Đang tải...</div>
+        <div id="refresh-info" class="refresh-meta"></div>
+        <select id="refresh-market-select" class="select-market" aria-label="Phạm vi làm mới dữ liệu">
+          <option value="ALL">Làm mới: US &amp; VN</option>
+          <option value="US">Làm mới: Mỹ (US)</option>
+          <option value="VN">Làm mới: Việt Nam (VN)</option>
+        </select>
+        <button id="btn-refresh" type="button" class="btn-refresh-primary">Làm mới dữ liệu</button>
+        <button id="btn-toggle-auto" type="button" class="btn-auto-toggle hidden">Tạm dừng AUTO</button>
+        <a id="link-office-3d" href="./office_3d/index.html" class="btn-secondary">Văn phòng 3D</a>
+      </div>
+    </div>
+    <div id="market-session-bar" class="market-session-bar" aria-live="polite">
+      <div class="session-badges-group">
+        <div id="session-badge-us" class="session-market-pill mode-manual" data-session-market="US">
+          <span class="session-dot"></span>
+          <strong>US (NYSE/NASDAQ):</strong>
+          <span id="session-mode-us" class="session-mode-tag">MANUAL</span>
+          <span id="session-reason-us" class="session-reason-text">Đang đồng bộ...</span>
+        </div>
+        <div id="session-badge-vn" class="session-market-pill mode-manual" data-session-market="VN">
+          <span class="session-dot"></span>
+          <strong>VN (HOSE/HNX):</strong>
+          <span id="session-mode-vn" class="session-mode-tag">MANUAL</span>
+          <span id="session-reason-vn" class="session-reason-text">Đang đồng bộ...</span>
+        </div>
+      </div>
+      <div class="session-countdown-wrap">
+        <span id="session-countdown-box" class="session-countdown-box">Đang đồng bộ đồng hồ phiên giao dịch...</span>
+      </div>
+    </div>
+    <nav class="market-tabs" aria-label="Chọn thị trường">
+      <button type="button" class="tab-btn active" data-tab="ALL">Xem song song (US &amp; VN)</button>
+      <button type="button" class="tab-btn" data-tab="US">Thị trường Mỹ (US)</button>
+      <button type="button" class="tab-btn" data-tab="VN">Thị trường Việt Nam (VN)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="refresh-progress-panel" class="refresh-panel hidden" aria-live="polite">
+      <div class="refresh-panel-head">
+        <div class="refresh-title-wrap">
+          <span id="refresh-state-pill" class="status-pill status-pending">IDLE</span>
+          <strong id="refresh-step-label" class="refresh-step-text">Sẵn sàng làm mới dữ liệu live</strong>
+        </div>
+        <div class="refresh-metrics-wrap">
+          <span id="refresh-elapsed" class="refresh-stat">Đã chạy: 0.0s</span>
+          <span id="refresh-last-utc" class="refresh-stat">Mốc UTC mới nhất: -</span>
+        </div>
+      </div>
+      <div class="refresh-bar-track">
+        <div id="refresh-bar-fill" class="refresh-bar-fill" style="width: 0%"></div>
+      </div>
+      <div id="refresh-steps-grid" class="refresh-steps-grid"></div>
+      <div id="refresh-alert-box" class="refresh-alert hidden"></div>
+    </section>
+
+    <section id="section-us" class="market-section" data-market="US">
+      <div class="section-header">
+        <div>
+          <h2>Thị trường Mỹ (NASDAQ / NYSE) — Top 10</h2>
+          <p class="section-desc">Xếp hạng độc lập trên dữ liệu SEC EDGAR Data API và Nasdaq API</p>
+        </div>
+        <div id="audit-bar-us" class="audit-bar"></div>
+      </div>
+      <div id="warn-us" class="warn-panel hidden"></div>
+      <div id="block-us" class="block-panel hidden"></div>
+      <div id="content-us" class="market-content hidden">
+        <h3 class="sub-heading">Nổi bật Top 1 đến Top 3 (US)</h3>
+        <div id="spotlight-us" class="spotlight-grid"></div>
+        <h3 class="sub-heading">Bảng xếp hạng đầy đủ Top 10 (US)</h3>
+        <div class="table-wrap">
+          <table class="ranking-table" id="table-us">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Mã CK</th>
+                <th>Sàn</th>
+                <th>Điểm tổng hợp</th>
+                <th>Kết luận Agent 1</th>
+                <th>Chỉ số thực tế cốt lõi</th>
+                <th>Nguồn &amp; Mốc thời gian</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-us"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-vn" class="market-section" data-market="VN">
+      <div class="section-header">
+        <div>
+          <h2>Thị trường Việt Nam (HOSE / HNX) — Top 10</h2>
+          <p class="section-desc">Xếp hạng độc lập trên dữ liệu Sở GDCK TP.HCM (HOSE), Sở GDCK Hà Nội (HNX) và VSDC</p>
+        </div>
+        <div id="audit-bar-vn" class="audit-bar"></div>
+      </div>
+      <div id="warn-vn" class="warn-panel hidden"></div>
+      <div id="block-vn" class="block-panel hidden"></div>
+      <div id="content-vn" class="market-content hidden">
+        <h3 class="sub-heading">Nổi bật Top 1 đến Top 3 (VN)</h3>
+        <div id="spotlight-vn" class="spotlight-grid"></div>
+        <h3 class="sub-heading">Bảng xếp hạng đầy đủ Top 10 (VN)</h3>
+        <div class="table-wrap">
+          <table class="ranking-table" id="table-vn">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Mã CK</th>
+                <th>Sàn</th>
+                <th>Điểm tổng hợp</th>
+                <th>Kết luận Agent 1</th>
+                <th>Chỉ số thực tế cốt lõi</th>
+                <th>Nguồn &amp; Mốc thời gian</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-vn"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="chart-modal-overlay" class="chart-modal-overlay hidden" role="presentation">
+    <div id="chart-modal-dialog" class="chart-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title">
+      <div class="chart-modal-topbar">
+        <h3 id="chart-modal-title" class="chart-modal-title">Đồ thị chứng khoán</h3>
+        <button type="button" id="chart-modal-close-x" class="chart-close-x" aria-label="Đóng cửa sổ đồ thị">&times;</button>
+      </div>
+
+      <div class="chart-modal-subbar">
+        <div class="chart-meta-left">
+          <div class="chart-meta-row1">
+            <span id="chart-rank-badge" class="rank-badge rank-badge-1">TOP 1</span>
+            <span id="chart-symbol-label" class="chart-symbol-label">-</span>
+            <span id="chart-exchange-label" class="chart-exchange-label">-</span>
+          </div>
+          <div class="chart-meta-row2">
+            <span id="chart-current-price" class="chart-current-price">-</span>
+            <span id="chart-session-change" class="chart-session-change hidden"></span>
+            <span id="chart-score-pill" class="badge-invest hidden"></span>
+          </div>
+        </div>
+
+        <div class="chart-controls-right">
+          <div class="chart-seg-group" role="group" aria-label="Khung thời gian">
+            <button type="button" class="chart-seg-btn chart-range-btn" data-chart-range="1m">1M</button>
+            <button type="button" class="chart-seg-btn chart-range-btn active" data-chart-range="3m">3M</button>
+            <button type="button" class="chart-seg-btn chart-range-btn" data-chart-range="6m">6M</button>
+            <button type="button" class="chart-seg-btn chart-range-btn" data-chart-range="1y">1Y</button>
+          </div>
+          <div class="chart-seg-group" role="group" aria-label="Kiểu biểu đồ">
+            <button type="button" class="chart-seg-btn chart-mode-btn active" data-chart-mode="candlestick">
+              <svg class="btn-icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 2v2m0 8v2M3.5 4h3v8h-3V4zm7-1v3m0 5v3M9 6h3v5H9V6z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Nến</span>
+            </button>
+            <button type="button" class="chart-seg-btn chart-mode-btn" data-chart-mode="line">
+              <svg class="btn-icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 11.5l3.5-3.5 2.8 2.2L14 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Đường</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-stage-wrap">
+        <div id="chart-indicator-legend" class="chart-indicator-legend hidden"></div>
+        <div id="chart-crosshair-tooltip" class="chart-crosshair-tooltip hidden"></div>
+        <div id="chart-loading-state" class="chart-state-box hidden">Đang tải dữ liệu lịch sử OHLCV từ nguồn chính thống...</div>
+        <div id="chart-empty-state" class="chart-state-box chart-empty-box hidden">Không đủ dữ liệu lịch sử từ nguồn chính thống</div>
+        <div id="tv-main-chart" class="tv-main-chart"></div>
+        <div id="tv-rsi-wrap" class="tv-rsi-wrap hidden">
+          <div id="tv-rsi-label" class="tv-rsi-label">RSI(14)</div>
+          <div id="tv-rsi-chart" class="tv-rsi-chart"></div>
+        </div>
+      </div>
+
+      <div class="chart-modal-footer">
+        <div id="chart-footer-source" class="chart-footer-source">Nguồn dữ liệu: - · Cập nhật UTC: -</div>
+        <div class="chart-footer-actions">
+          <div class="chart-ind-group" role="group" aria-label="Chỉ báo kỹ thuật">
+            <button type="button" id="btn-ind-ma20" class="chart-ind-btn" data-indicator="ma20">MA(20)</button>
+            <button type="button" id="btn-ind-ma50" class="chart-ind-btn" data-indicator="ma50">MA(50)</button>
+            <button type="button" id="btn-ind-rsi14" class="chart-ind-btn" data-indicator="rsi14">RSI(14)</button>
+          </div>
+          <button type="button" id="chart-modal-close-btn" class="btn-chart-close">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/lightweight-charts.js"></script>
+  <script src="./data/static_rankings.js"></script>
+  <script src="./data/static_charts.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
