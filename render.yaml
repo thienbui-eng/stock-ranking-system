@@ -4,7 +4,7 @@ services:
   - type: web
     name: stock-ranking-dashboard
     runtime: static
-    staticPublishPath: stock_ranking_system/web_export
+    staticPublishPath: .
 
 # Nếu muốn chạy backend Python động (Web Service), thay khối trên bằng cấu hình sau:
 # services:
